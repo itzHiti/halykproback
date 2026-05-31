@@ -1,0 +1,14 @@
+__pycache__/
+.dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+*.pyc
+*.sqlite
+.env
+.venv/
+venv/
+uploads/
+AGENTS.md
+CLAUDE.md

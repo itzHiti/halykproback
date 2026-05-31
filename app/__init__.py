@@ -1,0 +1,1 @@
+"""Halyk Pro backend package."""

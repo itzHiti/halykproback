@@ -1,0 +1,45 @@
+[project]
+name = "halyk-pro-backend"
+version = "1.0.0"
+description = "FastAPI backend for the Halyk Pro MVP (deals, realtime, AI)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "sqlalchemy>=2.0.0",
+    "uvicorn[standard]>=0.30.0",
+    "pyjwt>=2.9.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+ai = [
+    "openai>=1.40.0",
+]
+dev = [
+    "httpx>=0.27.0",
+    "websockets>=12.0",
+    "mypy>=1.10.0",
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = []
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
